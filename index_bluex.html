@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="UNS ASMC Hospital, Jaunpur — 24/7 emergency, outpatient and inpatient care, multi-speciality departments, expert clinicians and modern diagnostics." />
+  <meta name="theme-color" content="#0A5E8C" />
+  <title>UNS ASMC Hospital, Jaunpur — Compassionate Care, Clinical Excellence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#0A5E8C',
+              50:  '#EAF4FA',
+              100: '#CFE5F2',
+              200: '#A0CCE5',
+              300: '#6FB1D6',
+              400: '#3F94C2',
+              500: '#0A5E8C',
+              600: '#084E73',
+              700: '#063D5A',
+              800: '#042C42',
+              900: '#021A28',
+            },
+            accent: {
+              DEFAULT: '#14B8A6',
+              500: '#14B8A6',
+              600: '#0D9488',
+            },
+            secondary: { DEFAULT: '#F5F7FA' },
+          },
+          fontFamily: {
+            sans: ['Roboto', 'Inter', 'system-ui', 'sans-serif'],
+            heading: ['Roboto', 'Inter', 'sans-serif'],
+            body: ['Merriweather', 'Inter', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    h1, h2, h3, h4, h5, h6 { font-family: Roboto, Inter, sans-serif; }
+    body { font-family: Merriweather, Inter, serif; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-float       { animation: float 6s ease-in-out infinite; }
+    .animate-float-delay { animation: float 8s ease-in-out 1s infinite; }
+    .animate-float-slow  { animation: float 10s ease-in-out 2s infinite; }
+
+    .bg-grid-white {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .scroll-mt-24 { scroll-margin-top: 6rem; }
+  </style>
+</head>
+<body class="antialiased text-gray-800 min-h-screen flex flex-col bg-white">
+
+<!-- ===================== NAV ===================== -->
+<nav id="header" class="fixed w-full z-50 bg-white/80 backdrop-blur-md transition-all duration-300 shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center h-16 md:h-20">
+      <a href="#hero" class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-white shadow">
+          <i class="fa-solid fa-hospital text-lg"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-primary text-base md:text-lg font-bold">UNS ASMC Hospital</span>
+          <span class="block text-[10px] md:text-xs text-gray-500 tracking-wider uppercase">Jaunpur · Teaching Hospital</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex md:items-center md:space-x-1">
+        <a href="#hero"        class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Home</a>
+        <a href="#about"       class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">About</a>
+        <a href="#departments" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Departments</a>
+        <a href="#doctors"     class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Doctors</a>
+        <a href="#services"    class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Patient Services</a>
+        <a href="#facilities"  class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Facilities</a>
+        <a href="#notices"     class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Notices</a>
+        <a href="#contact"     class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Contact</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+919129665109" class="text-sm font-semibold text-primary">
+          <i class="fa-solid fa-phone-volume mr-1"></i> +91 9129 665 109
+        </a>
+        <a href="#booking" class="bg-primary hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-full shadow transition">Book Appointment</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-gray-700" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars text-2xl"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden pb-4">
+      <a href="#hero"        class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Home</a>
+      <a href="#about"       class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">About</a>
+      <a href="#departments" class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Departments</a>
+      <a href="#doctors"     class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Doctors</a>
+      <a href="#services"    class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Patient Services</a>
+      <a href="#facilities"  class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Facilities</a>
+      <a href="#notices"     class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Notices</a>
+      <a href="#contact"     class="block px-3 py-2 text-base text-gray-700 hover:bg-primary-50 rounded">Contact</a>
+      <a href="#booking"     class="block mt-2 text-center bg-primary text-white font-semibold px-4 py-2 rounded-full">Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+  <div class="absolute inset-0 bg-gradient-to-br from-primary-700 via-primary-800 to-primary-900"></div>
+  <div class="absolute inset-0 bg-grid-white"></div>
+
+  <div class="absolute top-24 left-8  w-32 h-32 rounded-full bg-primary-300/20 blur-2xl animate-float"></div>
+  <div class="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-accent/20 blur-2xl animate-float-delay"></div>
+  <div class="absolute top-1/3 right-1/4 w-24 h-24 rounded-full bg-white/10 blur-xl animate-float-slow"></div>
+
+  <div class="container mx-auto px-6 relative z-10 py-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-blue-100 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-widest mb-6 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        24 / 7 Emergency &nbsp;·&nbsp; +91 9129 665 109
+      </span>
+
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+        <span class="block">Compassionate Care.</span>
+        <span class="block text-blue-200">Clinical Excellence.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+        UNS ASMC Hospital, Jaunpur — a multi-speciality teaching hospital delivering modern diagnostics, expert physicians and round-the-clock emergency care for the community.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#booking" class="bg-white hover:bg-blue-50 text-primary-700 font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition">
+          <i class="fa-regular fa-calendar-check mr-2"></i> Book an Appointment
+        </a>
+        <a href="#departments" class="bg-accent hover:bg-accent-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition">
+          <i class="fa-solid fa-stethoscope mr-2"></i> Find a Specialty
+        </a>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 p-6 rounded-2xl shadow-lg hover:bg-white/20 transition group">
+        <div class="text-white text-center">
+          <div class="mb-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/40 group-hover:bg-red-500 transition">
+            <i class="fa-solid fa-truck-medical text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Emergency 24/7</h3>
+          <p class="text-blue-100 text-sm">Trauma, critical care and ambulance support available round the clock with rapid triage.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 p-6 rounded-2xl shadow-lg hover:bg-white/20 transition group">
+        <div class="text-white text-center">
+          <div class="mb-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-300/40 group-hover:bg-primary-400 transition">
+            <i class="fa-solid fa-user-doctor text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Outpatient Care</h3>
+          <p class="text-blue-100 text-sm">Daily OPD clinics across 20+ specialties with digital tokens and minimal waiting.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 p-6 rounded-2xl shadow-lg hover:bg-white/20 transition group">
+        <div class="text-white text-center">
+          <div class="mb-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/40 group-hover:bg-accent transition">
+            <i class="fa-solid fa-bed-pulse text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Inpatient &amp; Surgery</h3>
+          <p class="text-blue-100 text-sm">500+ inpatient beds, modern operation theatres and dedicated ICU &amp; NICU units.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 hover:text-white animate-bounce hidden md:flex flex-col items-center">
+      <span class="text-xs mb-2 tracking-widest">SCROLL</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="py-20 bg-gradient-to-b from-white to-primary-50 scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">About the Hospital</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-5 leading-tight">
+          A teaching hospital built around the patient.
+        </h2>
+        <p class="text-gray-600 mb-4 leading-relaxed">
+          The hospital wing of Uma Nath Singh Autonomous State Medical College serves the people of Jaunpur and surrounding districts, combining academic rigour with everyday clinical care.
+        </p>
+        <p class="text-gray-600 mb-8 leading-relaxed">
+          Our clinicians, residents and nursing teams work across general medicine, surgery, paediatrics, ophthalmology, ENT, pathology and more — supported by modern diagnostic labs and a busy teaching unit.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-primary-100">
+            <div class="text-3xl font-bold text-primary-700">500+</div>
+            <div class="text-sm text-gray-500">Inpatient Beds</div>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-primary-100">
+            <div class="text-3xl font-bold text-primary-700">20+</div>
+            <div class="text-sm text-gray-500">Specialty Departments</div>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-primary-100">
+            <div class="text-3xl font-bold text-primary-700">24×7</div>
+            <div class="text-sm text-gray-500">Emergency &amp; Trauma</div>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-primary-100">
+            <div class="text-3xl font-bold text-primary-700">200+</div>
+            <div class="text-sm text-gray-500">Faculty &amp; Staff</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -top-6 -left-6 w-40 h-40 bg-accent/20 rounded-2xl"></div>
+        <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-primary-200/40 rounded-2xl"></div>
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img alt="Hospital exterior" class="w-full h-[420px] object-cover" src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1400&q=80" />
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-primary-900/80 to-transparent p-6 text-white">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-shield-heart text-accent text-2xl"></i>
+              <div>
+                <div class="font-semibold">NMC Approved · ISO Certified</div>
+                <div class="text-sm text-blue-100">Affiliated to Atal Bihari Vajpayee Medical University, U.P.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPARTMENTS ===================== -->
+<section id="departments" class="py-20 bg-primary-50 scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">Specialty Care</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-3">Our Clinical Departments</h2>
+      <p class="text-gray-600">Multidisciplinary teams delivering evidence-based care across medical and surgical specialties.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- card template repeated -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-heart-pulse text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">General Medicine</h3>
+        <p class="text-sm text-gray-600">Adult inpatient and outpatient care, chronic disease management and specialty clinics.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-syringe text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">General Surgery</h3>
+        <p class="text-sm text-gray-600">Routine and advanced surgical care including minimally-invasive procedures.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-baby text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">Pediatrics &amp; NICU</h3>
+        <p class="text-sm text-gray-600">Neonatal, infant and child care including immunisation and special newborn unit.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-person-pregnant text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">Obstetrics &amp; Gynaecology</h3>
+        <p class="text-sm text-gray-600">Antenatal care, deliveries, high-risk pregnancy management and women's health.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-eye text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">Ophthalmology</h3>
+        <p class="text-sm text-gray-600">Refraction, screening, cataract surgery and specialised retina services.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-ear-listen text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">ENT</h3>
+        <p class="text-sm text-gray-600">Diagnostic and surgical management for ear, nose and throat conditions.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-bone text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">Orthopedics</h3>
+        <p class="text-sm text-gray-600">Trauma, joint and spine care, fracture management and rehabilitation support.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-transparent hover:border-primary-200 transition">
+        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary flex items-center justify-center mb-4">
+          <i class="fa-solid fa-vials text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-primary-800 mb-1">Pathology &amp; Lab</h3>
+        <p class="text-sm text-gray-600">Histopathology, hematology, biochemistry and microbiology with rapid reporting.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="#" class="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-primary-900">
+        View all departments <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOCTORS ===================== -->
+<section id="doctors" class="py-20 bg-white scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">Meet our team</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-3">Experienced Clinicians</h2>
+      <p class="text-gray-600">Our consultants combine clinical depth with academic teaching responsibilities.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition">
+        <div class="aspect-square bg-primary-100 flex items-center justify-center text-primary-400">
+          <i class="fa-solid fa-user-doctor text-6xl"></i>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-primary-800">Dr. R. B. Kamal</h3>
+          <p class="text-sm text-gray-500">Principal &amp; Chief Administrator</p>
+          <div class="mt-3 text-xs text-accent font-semibold uppercase tracking-wider">Hospital Leadership</div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition">
+        <div class="aspect-square bg-primary-100 flex items-center justify-center text-primary-400">
+          <i class="fa-solid fa-user-doctor text-6xl"></i>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-primary-800">Consultant Physician</h3>
+          <p class="text-sm text-gray-500">Department of General Medicine</p>
+          <div class="mt-3 text-xs text-accent font-semibold uppercase tracking-wider">Internal Medicine</div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition">
+        <div class="aspect-square bg-primary-100 flex items-center justify-center text-primary-400">
+          <i class="fa-solid fa-user-doctor text-6xl"></i>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-primary-800">Consultant Surgeon</h3>
+          <p class="text-sm text-gray-500">Department of General Surgery</p>
+          <div class="mt-3 text-xs text-accent font-semibold uppercase tracking-wider">Surgery</div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition">
+        <div class="aspect-square bg-primary-100 flex items-center justify-center text-primary-400">
+          <i class="fa-solid fa-user-doctor text-6xl"></i>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-primary-800">Pediatric Consultant</h3>
+          <p class="text-sm text-gray-500">Department of Pediatrics &amp; NICU</p>
+          <div class="mt-3 text-xs text-accent font-semibold uppercase tracking-wider">Child Health</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PATIENT SERVICES + BOOKING ===================== -->
+<section id="services" class="py-20 bg-gradient-to-b from-primary-50 to-white scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">For our patients</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-3">Patient Services</h2>
+      <p class="text-gray-600">Designed to make every visit calm, transparent and efficient.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 mb-14">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-calendar-day"></i></span>
+          <h3 class="font-semibold text-primary-800">OPD Booking</h3>
+        </div>
+        <p class="text-sm text-gray-600">Reserve your OPD slot online and receive a digital token. Walk-ins also welcome during clinic hours.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-flask-vial"></i></span>
+          <h3 class="font-semibold text-primary-800">Diagnostics &amp; Lab</h3>
+        </div>
+        <p class="text-sm text-gray-600">Imaging (X-ray, USG, CT) and a full pathology lab with same-day reporting for routine investigations.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-prescription-bottle-medical"></i></span>
+          <h3 class="font-semibold text-primary-800">Hospital Pharmacy</h3>
+        </div>
+        <p class="text-sm text-gray-600">In-house pharmacy stocking essential and life-saving medicines, available round the clock.</p>
+      </div>
+    </div>
+
+    <!-- Booking card -->
+    <div id="booking" class="bg-white rounded-3xl shadow-2xl border border-primary-100 overflow-hidden grid lg:grid-cols-5">
+      <div class="lg:col-span-3 p-8 md:p-10">
+        <h3 class="text-2xl font-bold text-primary-800 mb-1">Quick Appointment</h3>
+        <p class="text-sm text-gray-500 mb-6">Tell us when you'd like to be seen. Our front desk will confirm by phone.</p>
+
+        <form class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-1 block">Patient Name</label>
+            <input type="text" placeholder="Enter full name" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-1 block">Mobile Number</label>
+            <input type="tel" placeholder="+91" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-1 block">Preferred Date</label>
+            <input type="date" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-1 block">Department</label>
+            <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary bg-white">
+              <option>Select department</option>
+              <option>General Medicine</option>
+              <option>General Surgery</option>
+              <option>Pediatrics</option>
+              <option>Obstetrics &amp; Gynaecology</option>
+              <option>Ophthalmology</option>
+              <option>ENT</option>
+              <option>Orthopedics</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-xs font-semibold text-gray-700 mb-1 block">Brief Description (optional)</label>
+            <textarea rows="3" placeholder="Symptoms or reason for visit" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="button" class="w-full bg-primary hover:bg-primary-600 text-white font-semibold py-3 rounded-xl shadow transition">
+              Request Appointment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2 bg-gradient-to-br from-primary-700 to-primary-900 p-8 md:p-10 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-accent font-semibold mb-2">
+            <i class="fa-solid fa-truck-medical"></i> Emergency 24/7
+          </div>
+          <div class="text-3xl font-bold tracking-tight mb-3">+91 9129 665 109</div>
+          <p class="text-sm text-blue-100 mb-6">Trauma, casualty and ambulance dispatch. Reachable around the clock — every day of the year.</p>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-3">
+              <i class="fa-regular fa-clock mt-1 text-accent"></i>
+              <div>
+                <div class="font-semibold">OPD Hours</div>
+                <div class="text-blue-100">Mon – Sat &nbsp;·&nbsp; 9:00 AM – 4:00 PM</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fa-regular fa-user mt-1 text-accent"></i>
+              <div>
+                <div class="font-semibold">Visitor Policy</div>
+                <div class="text-blue-100">Two visitors per patient, 5 – 7 PM. Children under 12 not permitted in wards.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/15 text-sm">
+          <div class="text-blue-100">Hospital reception</div>
+          <div class="font-semibold">+91 9125 397 323</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FACILITIES ===================== -->
+<section id="facilities" class="py-20 bg-white scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">Infrastructure</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-3">World-Class Facilities</h2>
+      <p class="text-gray-600">Modern infrastructure designed around patient comfort and clinical accuracy.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-primary-700 to-primary-900 flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-bed-pulse"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Critical Care</div>
+          <h3 class="font-semibold text-primary-800 mb-1">Multi-Disciplinary ICU</h3>
+          <p class="text-sm text-gray-600">Staffed 24/7 with intensivists and trained critical-care nurses.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-accent to-primary-700 flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-x-ray"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Imaging</div>
+          <h3 class="font-semibold text-primary-800 mb-1">Digital Diagnostics</h3>
+          <p class="text-sm text-gray-600">X-ray, ultrasound and CT services with rapid digital reporting.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-primary-500 to-primary-800 flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-syringe"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Surgery</div>
+          <h3 class="font-semibold text-primary-800 mb-1">Modular Operation Theatres</h3>
+          <p class="text-sm text-gray-600">Equipped for routine and minimally-invasive surgical procedures.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-primary-700 to-accent flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-baby"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Newborn Care</div>
+          <h3 class="font-semibold text-primary-800 mb-1">NICU &amp; SNCU</h3>
+          <p class="text-sm text-gray-600">Specialised neonatal beds for sick and pre-term newborns.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-primary-800 to-primary-500 flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-vials"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Lab</div>
+          <h3 class="font-semibold text-primary-800 mb-1">Pathology &amp; Microbiology</h3>
+          <p class="text-sm text-gray-600">Hematology, biochemistry, histopathology and microbiology in-house.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow group">
+        <div class="h-48 bg-gradient-to-br from-accent to-primary-800 flex items-center justify-center text-white text-5xl">
+          <i class="fa-solid fa-truck-medical"></i>
+        </div>
+        <div class="p-6 bg-white border-t border-gray-100">
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Emergency</div>
+          <h3 class="font-semibold text-primary-800 mb-1">Trauma &amp; Casualty</h3>
+          <p class="text-sm text-gray-600">Round-the-clock emergency response with ambulance dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOTICES ===================== -->
+<section id="notices" class="py-20 bg-primary-50 scroll-mt-24">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">Updates</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-800">Notices &amp; Announcements</h2>
+      </div>
+      <a href="#" class="text-primary-700 font-semibold hover:text-primary-900">View all notices <i class="fa-solid fa-arrow-right ml-1"></i></a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-primary-100">
+      <table class="w-full text-sm">
+        <thead class="bg-primary-100/60 text-primary-800 uppercase text-xs">
+          <tr>
+            <th class="text-left px-5 py-3">Date</th>
+            <th class="text-left px-5 py-3">Title</th>
+            <th class="text-left px-5 py-3 hidden md:table-cell">Category</th>
+            <th class="text-right px-5 py-3">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap">17 Feb 2026</td>
+            <td class="px-5 py-4 text-primary-800 font-medium">Quotation call — supply of library books &amp; journals</td>
+            <td class="px-5 py-4 hidden md:table-cell"><span class="inline-block bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Tender</span></td>
+            <td class="px-5 py-4 text-right"><a href="#" class="text-primary hover:text-primary-700"><i class="fa-solid fa-download"></i></a></td>
+          </tr>
+          <tr>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap">03 Feb 2026</td>
+            <td class="px-5 py-4 text-primary-800 font-medium">Walk-in interviews for faculty positions</td>
+            <td class="px-5 py-4 hidden md:table-cell"><span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded">Recruitment</span></td>
+            <td class="px-5 py-4 text-right"><a href="#" class="text-primary hover:text-primary-700"><i class="fa-solid fa-download"></i></a></td>
+          </tr>
+          <tr>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap">16 Jan 2026</td>
+            <td class="px-5 py-4 text-primary-800 font-medium">Senior Resident walk-in interviews</td>
+            <td class="px-5 py-4 hidden md:table-cell"><span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded">Recruitment</span></td>
+            <td class="px-5 py-4 text-right"><a href="#" class="text-primary hover:text-primary-700"><i class="fa-solid fa-download"></i></a></td>
+          </tr>
+          <tr>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap">30 Dec 2025</td>
+            <td class="px-5 py-4 text-primary-800 font-medium">Non-PG Junior Resident &amp; hospital administration posts</td>
+            <td class="px-5 py-4 hidden md:table-cell"><span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded">Recruitment</span></td>
+            <td class="px-5 py-4 text-right"><a href="#" class="text-primary hover:text-primary-700"><i class="fa-solid fa-download"></i></a></td>
+          </tr>
+          <tr>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap">Ongoing</td>
+            <td class="px-5 py-4 text-primary-800 font-medium">Free cardiology screening — community health camp</td>
+            <td class="px-5 py-4 hidden md:table-cell"><span class="inline-block bg-sky-100 text-sky-700 text-xs font-semibold px-2 py-1 rounded">Health Camp</span></td>
+            <td class="px-5 py-4 text-right"><a href="#" class="text-primary hover:text-primary-700"><i class="fa-solid fa-arrow-right"></i></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="py-20 bg-white scroll-mt-24">
+  <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12">
+    <div>
+      <span class="inline-block text-xs font-bold tracking-widest text-accent uppercase mb-3">Get in touch</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mb-4">We're here to help.</h2>
+      <p class="text-gray-600 mb-8">For appointments, hospital queries or admissions — reach out to the relevant desk and our team will assist you.</p>
+
+      <div class="space-y-4">
+        <div class="flex items-start gap-4 p-4 bg-primary-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="text-sm font-semibold text-primary-800">Address</div>
+            <div class="text-sm text-gray-600">Siddiqpur, Shahganj Road, Jaunpur, Uttar Pradesh — 222001</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-primary-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="text-sm font-semibold text-primary-800">Email</div>
+            <div class="text-sm text-gray-600">principalasmcjaunpur@gmail.com</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-primary-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center"><i class="fa-solid fa-building-columns"></i></div>
+          <div>
+            <div class="text-sm font-semibold text-primary-800">Affiliation</div>
+            <div class="text-sm text-gray-600">Atal Bihari Vajpayee Medical University, Uttar Pradesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="bg-gradient-to-br from-primary-700 to-primary-900 text-white rounded-2xl p-6 shadow">
+        <div class="text-xs uppercase tracking-widest text-accent mb-1">Hospital</div>
+        <div class="text-2xl font-bold">+91 9129 665 109</div>
+      </div>
+      <div class="bg-gradient-to-br from-accent to-primary-700 text-white rounded-2xl p-6 shadow">
+        <div class="text-xs uppercase tracking-widest text-blue-100 mb-1">MBBS Admission</div>
+        <div class="text-2xl font-bold">+91 8858 554 242</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow border border-primary-100">
+        <div class="text-xs uppercase tracking-widest text-accent mb-1">Paramedical Admission</div>
+        <div class="text-2xl font-bold text-primary-800">+91 7275 480 834</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow border border-primary-100">
+        <div class="text-xs uppercase tracking-widest text-accent mb-1">Administration</div>
+        <div class="text-2xl font-bold text-primary-800">+91 9125 397 323</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow border border-primary-100 sm:col-span-2">
+        <div class="text-xs uppercase tracking-widest text-accent mb-1">Purchase</div>
+        <div class="text-2xl font-bold text-primary-800">+91 9889 535 999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-primary-900 text-blue-100">
+  <div class="container mx-auto px-6 py-14 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent text-white"><i class="fa-solid fa-hospital"></i></span>
+        <div>
+          <div class="text-white font-bold">UNS ASMC Hospital</div>
+          <div class="text-xs text-blue-200">Jaunpur · Teaching Hospital</div>
+        </div>
+      </div>
+      <p class="text-sm text-blue-200 leading-relaxed mb-4">
+        The hospital wing of Uma Nath Singh Autonomous State Medical College, Jaunpur. NMC approved, ISO certified and affiliated to Atal Bihari Vajpayee Medical University, U.P.
+      </p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-3 uppercase text-xs tracking-widest">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#about" class="hover:text-white">About</a></li>
+        <li><a href="#departments" class="hover:text-white">Departments</a></li>
+        <li><a href="#doctors" class="hover:text-white">Doctors</a></li>
+        <li><a href="#facilities" class="hover:text-white">Facilities</a></li>
+        <li><a href="#notices" class="hover:text-white">Notices</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-3 uppercase text-xs tracking-widest">Patient Care</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#booking" class="hover:text-white">Book Appointment</a></li>
+        <li><a href="#services" class="hover:text-white">OPD Services</a></li>
+        <li><a href="#services" class="hover:text-white">Diagnostics</a></li>
+        <li><a href="#services" class="hover:text-white">Pharmacy</a></li>
+        <li><a href="#contact" class="hover:text-white">Emergency</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container mx-auto px-6 py-5 flex flex-wrap items-center justify-between text-xs text-blue-200">
+      <div>&copy; 2026 UNS ASMC Hospital, Jaunpur. All rights reserved.</div>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+        <a href="#" class="hover:text-white">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating call button -->
+<a href="tel:+919129665109" class="fixed bottom-6 right-6 z-40 bg-accent hover:bg-accent-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-xl">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+  // Subtle nav shadow on scroll
+  const nav = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) nav.classList.add('shadow-lg');
+    else nav.classList.remove('shadow-lg');
+  });
+</script>
+
+</body>
+</html>
