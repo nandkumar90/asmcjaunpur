@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Uma Nath Singh Autonomous State Medical College, Jaunpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #0E7C66;
+    --green-dark: #0A5F4E;
+    --green-light: #E6F4F0;
+    --navy: #0A2540;
+    --navy-dark: #061829;
+    --navy-soft: #15355C;
+    --bg: #F5F7FA;
+    --bg-soft: #EEF2F6;
+    --text: #1B2B3D;
+    --text-muted: #5B6B80;
+    --border: #E2E8EE;
+    --teal-soft: #B8E4D9;
+  }
+  html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== TOP NAV ===== */
+  .topbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .topbar-inner { max-width: 1400px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; gap: 32px; }
+  .logo { font-weight: 800; font-size: 14px; letter-spacing: 0.5px; color: var(--navy); white-space: nowrap; }
+  .logo span { display: block; font-size: 10px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.3px; margin-top: 2px; }
+  .nav { display: flex; gap: 28px; flex: 1; justify-content: center; }
+  .nav a { font-size: 14px; font-weight: 500; color: var(--text); padding: 8px 4px; position: relative; }
+  .nav a.active { color: var(--green); }
+  .nav a.active::after { content: ''; position: absolute; bottom: -10px; left: 0; right: 0; height: 2px; background: var(--green); }
+  .nav a:hover { color: var(--green); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn { padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--navy); }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; }
+  .icon-btn:hover { background: var(--bg); }
+
+  /* ===== HERO ===== */
+  .hero { position: relative; min-height: 600px; background: linear-gradient(135deg, rgba(10,37,64,0.55), rgba(10,37,64,0.25)), url('https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat; color: #fff; display: flex; align-items: center; padding: 100px 32px 140px; }
+  .hero-inner { max-width: 1400px; margin: 0 auto; width: 100%; }
+  .hero h1 { font-size: 56px; font-weight: 700; line-height: 1.1; max-width: 720px; margin-bottom: 24px; letter-spacing: -1px; }
+  .hero p { font-size: 17px; max-width: 560px; opacity: 0.95; margin-bottom: 36px; line-height: 1.6; }
+  .hero-cta { display: flex; gap: 14px; }
+  .btn-hero { padding: 16px 28px; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  /* ===== STATS ===== */
+  .stats-wrap { max-width: 1400px; margin: -90px auto 0; padding: 0 32px; position: relative; z-index: 5; }
+  .stats { background: #fff; border-radius: 16px 16px 0 0; padding: 50px 60px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; box-shadow: 0 -10px 40px rgba(10,37,64,0.08); }
+  .stat { text-align: center; }
+  .stat-icon { width: 44px; height: 44px; margin: 0 auto 16px; color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .stat-num { font-size: 38px; font-weight: 700; color: var(--navy); margin-bottom: 4px; letter-spacing: -1px; }
+  .stat-label { font-size: 13px; color: var(--text-muted); }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 80px 32px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .section-head h2 { font-size: 32px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+  .section-head p { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
+  .section-link { color: var(--navy); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ===== DEPARTMENTS GRID ===== */
+  .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .dept-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all 0.2s; }
+  .dept-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,37,64,0.08); }
+  .dept-icon { width: 48px; height: 48px; border-radius: 10px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .dept-card h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .dept-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .dept-card a { color: var(--navy); font-weight: 600; font-size: 13px; }
+
+  /* ===== LEADERSHIP / PRINCIPAL ===== */
+  .leadership { background: var(--navy); color: #fff; padding: 0; margin: 0 32px; border-radius: 16px; overflow: hidden; }
+  .leadership-wrap { max-width: 1400px; margin: 0 auto; }
+  .leadership-grid { display: grid; grid-template-columns: 360px 1fr; gap: 60px; align-items: center; padding: 60px; }
+  .principal-photo { width: 100%; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #1A4A6B, #0A2540); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .principal-photo svg { width: 60%; height: 60%; opacity: 0.4; color: #fff; }
+  .leader-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--teal-soft); margin-bottom: 20px; }
+  .leader-quote { font-size: 26px; font-weight: 600; line-height: 1.4; margin-bottom: 24px; letter-spacing: -0.3px; }
+  .leader-body { color: rgba(255,255,255,0.75); font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+  .leader-name { font-weight: 700; font-size: 16px; color: #fff; }
+  .leader-role { font-size: 13px; color: var(--teal-soft); margin-top: 4px; }
+
+  /* ===== UPDATES / NOTICES ===== */
+  .updates { padding-top: 100px; }
+  .updates-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+  .update-feature { background: linear-gradient(135deg, #0A2540, #15355C); color: #fff; border-radius: 12px; overflow: hidden; position: relative; min-height: 260px; padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .update-feature::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80') center/cover; opacity: 0.25; }
+  .update-feature > * { position: relative; z-index: 1; }
+  .badge-news { display: inline-block; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; margin-bottom: 14px; width: fit-content; }
+  .update-feature h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .update-feature p { color: rgba(255,255,255,0.8); font-size: 13px; line-height: 1.5; }
+  .update-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+  .update-date { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+  .update-card h4 { font-size: 16px; color: var(--navy); font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .update-card .meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .update-link { margin-top: auto; font-size: 13px; color: var(--green); font-weight: 600; }
+
+  /* ===== HOSPITAL / SERVICES ===== */
+  .services { background: var(--navy); color: #fff; }
+  .services h2 { color: #fff; text-align: center; font-size: 36px; margin-bottom: 12px; }
+  .services-sub { text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 50px; font-size: 15px; }
+  .booking-card { background: #fff; color: var(--text); border-radius: 16px; padding: 40px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+  .booking-card h3 { color: var(--navy); font-size: 22px; margin-bottom: 6px; }
+  .booking-card .booking-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .form-field input, .form-field select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+  .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--green); }
+  .booking-card .btn-primary { width: 100%; padding: 14px; margin-top: 8px; }
+  .emergency-box { background: linear-gradient(135deg, var(--teal-soft), #DCF1EA); border-radius: 12px; padding: 24px; }
+  .emergency-box h4 { color: var(--navy); font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .emergency-box .phone { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .emergency-box .hours { font-size: 13px; color: var(--text); line-height: 1.7; }
+  .visiting { background: #fff; border-radius: 12px; padding: 20px; margin-top: 16px; }
+  .visiting h5 { color: var(--navy); font-size: 14px; margin-bottom: 10px; }
+  .visiting p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ===== COURSES / ACADEMICS ===== */
+  .courses { background: #fff; }
+  .courses-head { text-align: center; margin-bottom: 50px; }
+  .pill { display: inline-block; background: var(--green-light); color: var(--green); font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 999px; letter-spacing: 1px; margin-bottom: 14px; }
+  .courses h2 { font-size: 36px; color: var(--navy); margin-bottom: 12px; }
+  .courses-head p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+  .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .course-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; position: relative; }
+  .course-card .badge { position: absolute; top: 20px; right: 20px; background: var(--green-light); color: var(--green); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; }
+  .course-icon-wrap { width: 100%; aspect-ratio: 16/10; border-radius: 8px; background: linear-gradient(135deg, #1A4A6B, #0A2540); margin-bottom: 18px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .course-card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+  .course-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+  .course-meta { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+  .course-meta strong { color: var(--navy); }
+
+  /* ===== ACCREDITATIONS ===== */
+  .accred { background: var(--bg); padding: 60px 32px; }
+  .accred-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; align-items: center; text-align: center; }
+  .accred-item { color: var(--text-muted); }
+  .accred-icon { width: 56px; height: 56px; margin: 0 auto 12px; color: var(--green); }
+  .accred-item h5 { color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .accred-item p { font-size: 12px; }
+
+  /* ===== CONTACT STRIP ===== */
+  .contact-strip { background: var(--green); color: #fff; padding: 50px 32px; }
+  .contact-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 3fr; gap: 40px; align-items: center; }
+  .contact-strip h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .contact-strip p { opacity: 0.9; font-size: 14px; }
+  .contact-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .contact-item h6 { font-size: 12px; opacity: 0.85; margin-bottom: 4px; font-weight: 600; }
+  .contact-item .num { font-size: 17px; font-weight: 700; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.65); padding: 60px 32px 24px; }
+  .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand h4 { color: #fff; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+  .footer-brand p { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  .footer-col h5 { color: #fff; font-size: 13px; margin-bottom: 16px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; font-size: 13px; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { max-width: 1400px; margin: 24px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .social { display: flex; gap: 12px; }
+  .social a { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .social a:hover { background: var(--green); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .nav { display: none; }
+    .hero h1 { font-size: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 32px; gap: 28px; }
+    .dept-grid, .course-grid, .updates-grid { grid-template-columns: 1fr; }
+    .leadership-grid { grid-template-columns: 1fr; padding: 40px; }
+    .booking-card { grid-template-columns: 1fr; padding: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .accred-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-list { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 14px 16px; gap: 16px; }
+    .nav-actions .btn { display: none; }
+    .hero { padding: 60px 16px 100px; }
+    .hero h1 { font-size: 30px; }
+    section { padding: 50px 16px; }
+    .stats-wrap { padding: 0 16px; }
+    .leadership { margin: 0 16px; }
+    .leadership-grid { padding: 28px; }
+    .leader-quote { font-size: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .accred-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP NAV ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      UNS ASMC JAUNPUR
+      <span>Autonomous State Medical College</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">Home</a>
+      <a href="#hospital">Hospital</a>
+      <a href="#academics">Academics</a>
+      <a href="#departments">Departments</a>
+      <a href="#notices">Notices</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-primary">Book Appointment</button>
+      <button class="btn btn-outline">Patient Portal</button>
+      <div class="icon-btn" title="Language">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+      </div>
+      <div class="icon-btn" title="Profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Empowering Healthcare,<br/>Enriching Futures.</h1>
+    <p>Uma Nath Singh Autonomous State Medical College, Jaunpur — shaping the next generation of clinicians through rigorous medical education, research, and compassionate community care.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-hero">
+        Book Appointment
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-hero">Explore Courses</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h2v6h2v-6h12v6h2v-6h2"/><path d="M2 18h20"/><path d="M6 12V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/></svg>
+      </div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">In-Patient Beds</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+      </div>
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Specialized Departments</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      </div>
+      <div class="stat-num">100+</div>
+      <div class="stat-label">MBBS Seats</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Faculty &amp; Staff</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DEPARTMENTS ===== -->
+<section id="departments">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Clinical Departments</h2>
+        <p>Specialised units delivering modern, evidence-based patient care across the institution.</p>
+      </div>
+      <a class="section-link" href="#">View All Departments &rarr;</a>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>General Medicine</h3>
+        <p>Comprehensive diagnostic and inpatient care for adults, with dedicated specialty clinics and 24/7 emergency support.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <h3>General Surgery</h3>
+        <p>Routine and advanced surgical care including minimally invasive procedures, supported by modern operation theatres.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <h3>Pediatrics</h3>
+        <p>Child-focused inpatient and outpatient services covering neonatal care, immunisation, and pediatric specialties.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg>
+        </div>
+        <h3>Ophthalmology</h3>
+        <p>Comprehensive eye care from refraction and screening to cataract surgery and specialised retina services.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/></svg>
+        </div>
+        <h3>Otorhinolaryngology</h3>
+        <p>Diagnostic and surgical management of ear, nose and throat conditions for patients of all ages.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h10M12 7v10"/></svg>
+        </div>
+        <h3>Pathology &amp; Microbiology</h3>
+        <p>Modern diagnostic laboratories supporting clinical decision-making with histopathology, hematology and microbiology.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERSHIP / PRINCIPAL ===== -->
+<section style="padding-top: 0;">
+  <div class="leadership">
+    <div class="leadership-wrap">
+      <div class="leadership-grid">
+        <div class="principal-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <div>
+          <span class="leader-tag">PRINCIPAL'S MESSAGE</span>
+          <p class="leader-quote">"Our mission is to nurture competent doctors and visionary leaders who will shape the future of healthcare — locally and globally."</p>
+          <p class="leader-body">As a state medical institution, we are committed to delivering accessible, high-quality medical education alongside compassionate community healthcare. Our students benefit from a digital library with access to leading national and international journals, modern teaching laboratories, and a busy teaching hospital that grounds learning in real clinical practice.</p>
+          <div class="leader-name">Dr. R. B. Kamal</div>
+          <div class="leader-role">Principal &amp; Chief Administrator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPDATES / NOTICES ===== -->
+<section class="updates" id="notices">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Latest Institutional Updates</h2>
+        <p>Recruitment notifications, academic circulars and tender notices from the registry.</p>
+      </div>
+      <a class="section-link" href="#">View All Notices &rarr;</a>
+    </div>
+    <div class="updates-grid">
+      <div class="update-feature">
+        <span class="badge-news">FEATURED</span>
+        <h3>Digital Library Launch — National &amp; International Journal Access</h3>
+        <p>Students and faculty now have free access to a curated set of peer-reviewed national and international medical journals through the new digital library portal.</p>
+      </div>
+      <div class="update-card">
+        <div class="update-date">Feb 17, 2026</div>
+        <h4>Quotation Call — Library Books &amp; Journals</h4>
+        <div class="meta">Tender</div>
+        <p style="font-size:13px;color:var(--text-muted);">Sealed quotations invited from registered vendors for supply of library books and journals.</p>
+        <a class="update-link" href="#">View details &rarr;</a>
+      </div>
+      <div class="update-card">
+        <div class="update-date">Feb 03, 2026</div>
+        <h4>Walk-in Interviews — Faculty Positions</h4>
+        <div class="meta">Recruitment</div>
+        <p style="font-size:13px;color:var(--text-muted);">Walk-in interviews scheduled for faculty positions across multiple departments.</p>
+        <a class="update-link" href="#">View details &rarr;</a>
+      </div>
+    </div>
+
+    <div class="updates-grid" style="margin-top: 20px;">
+      <div class="update-card" style="grid-column: span 1;">
+        <div class="update-date">Jan 16, 2026</div>
+        <h4>Senior Resident Walk-in Interviews</h4>
+        <div class="meta">Recruitment</div>
+        <a class="update-link" href="#">View details &rarr;</a>
+      </div>
+      <div class="update-card">
+        <div class="update-date">Dec 30, 2025</div>
+        <h4>Non-PG Junior Resident &amp; Hospital Administration Posts</h4>
+        <div class="meta">Recruitment</div>
+        <a class="update-link" href="#">View details &rarr;</a>
+      </div>
+      <div class="update-card">
+        <div class="update-date">Ongoing</div>
+        <h4>MARB Proforma &amp; Curriculum Annexures</h4>
+        <div class="meta">Academic</div>
+        <a class="update-link" href="#">Download &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOSPITAL / BOOKING ===== -->
+<section class="services" id="hospital">
+  <div class="container">
+    <h2>Expert Healthcare, Human Excellence</h2>
+    <p class="services-sub">Online appointments, outpatient consultations, inpatient services and 24/7 emergency support.</p>
+
+    <div class="booking-card">
+      <div>
+        <h3>Quick Appointment</h3>
+        <p class="booking-sub">Reserve your visit in less than 2 minutes.</p>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Patient Full Name</label>
+            <input type="text" placeholder="Enter name"/>
+          </div>
+          <div class="form-field">
+            <label>Contact Number</label>
+            <input type="tel" placeholder="+91 00000 00000"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Preferred Date</label>
+            <input type="date"/>
+          </div>
+          <div class="form-field">
+            <label>Medical Department</label>
+            <select>
+              <option>Select Department</option>
+              <option>General Medicine</option>
+              <option>General Surgery</option>
+              <option>Pediatrics</option>
+              <option>Ophthalmology</option>
+              <option>ENT</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary">Confirm Appointment Request</button>
+      </div>
+
+      <div class="emergency-box">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Emergency 24/7
+        </h4>
+        <div class="phone">+91 9129 665 109</div>
+        <div class="hours"><strong>OPD Hours</strong><br/>Mon–Sat: 9:00 AM – 4:00 PM<br/>Sunday: Emergency only</div>
+        <div class="visiting">
+          <h5>Visitor Policy</h5>
+          <p>Two visitors per patient between 5:00 – 7:00 PM. Children under 12 not permitted in inpatient wards.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACADEMICS / COURSES ===== -->
+<section class="courses" id="academics">
+  <div class="container">
+    <div class="courses-head">
+      <span class="pill">ACADEMIC EXCELLENCE</span>
+      <h2>Academic Programs</h2>
+      <p>Programs across undergraduate, postgraduate and paramedical streams — affiliated to Atal Bihari Vajpayee Medical University, Uttar Pradesh.</p>
+    </div>
+    <div class="course-grid">
+      <div class="course-card">
+        <span class="badge">UG</span>
+        <div class="course-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </div>
+        <h3>MBBS</h3>
+        <p>A 5.5-year undergraduate medical program with a mandatory 1-year internship in our teaching hospital, modern labs and experienced faculty.</p>
+        <div class="course-meta"><span>Duration</span><strong>5.5 years</strong></div>
+      </div>
+      <div class="course-card">
+        <span class="badge">PG</span>
+        <div class="course-icon-wrap" style="background: linear-gradient(135deg, #0E7C66, #0A5F4E);">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>PG Courses</h3>
+        <p>Postgraduate specialisations with hands-on clinical training, modern equipment and structured academic supervision.</p>
+        <div class="course-meta"><span>Multiple specialties</span><strong>Apply Now</strong></div>
+      </div>
+      <div class="course-card">
+        <span class="badge">DIPLOMA</span>
+        <div class="course-icon-wrap" style="background: linear-gradient(135deg, #15355C, #0A2540);">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3>Para-Medical</h3>
+        <p>Skill-based paramedical programs combining classroom teaching with practical training in diagnostic labs and internship support.</p>
+        <div class="course-meta"><span>Various tracks</span><strong>Details &rarr;</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCREDITATIONS ===== -->
+<section class="accred">
+  <div class="accred-grid">
+    <div class="accred-item">
+      <div class="accred-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+      </div>
+      <h5>NMC Approved</h5>
+      <p>Recognised by the National Medical Commission</p>
+    </div>
+    <div class="accred-item">
+      <div class="accred-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg>
+      </div>
+      <h5>ISO Certified</h5>
+      <p>Quality management standards</p>
+    </div>
+    <div class="accred-item">
+      <div class="accred-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h5>Research Excellence</h5>
+      <p>Active clinical &amp; academic research</p>
+    </div>
+    <div class="accred-item">
+      <div class="accred-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h5>University Affiliated</h5>
+      <p>Atal Bihari Vajpayee Medical University</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT BLURB ===== -->
+<section id="about" style="background: #fff;">
+  <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+    <div>
+      <span class="pill">ABOUT THE INSTITUTION</span>
+      <h2 style="font-size: 36px; color: var(--navy); margin: 14px 0 18px;">Pioneering Medicine,<br/>Empowering Lives.</h2>
+      <p style="color: var(--text-muted); margin-bottom: 16px; line-height: 1.7;">Uma Nath Singh Autonomous State Medical College, Jaunpur, is dedicated to clinical excellence, academic rigour and equitable community healthcare.</p>
+      <p style="color: var(--text-muted); margin-bottom: 24px; line-height: 1.7;">Through 20+ specialised departments, a teaching hospital and active research programs, the institution prepares clinicians who serve patients with skill and compassion.</p>
+      <button class="btn btn-primary">Learn Our Story</button>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div style="background: var(--bg); padding: 28px; border-radius: 12px;">
+        <div style="font-size: 32px; font-weight: 700; color: var(--navy);">20+</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Departments</div>
+      </div>
+      <div style="background: var(--green-light); padding: 28px; border-radius: 12px;">
+        <div style="font-size: 32px; font-weight: 700; color: var(--green);">24/7</div>
+        <div style="font-size: 13px; color: var(--text); margin-top: 4px;">Emergency Care</div>
+      </div>
+      <div style="background: var(--green-light); padding: 28px; border-radius: 12px;">
+        <div style="font-size: 32px; font-weight: 700; color: var(--green);">100+</div>
+        <div style="font-size: 13px; color: var(--text); margin-top: 4px;">MBBS Seats</div>
+      </div>
+      <div style="background: var(--bg); padding: 28px; border-radius: 12px;">
+        <div style="font-size: 32px; font-weight: 700; color: var(--navy);">20+</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Committees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT STRIP ===== -->
+<section class="contact-strip" style="padding: 50px 32px;">
+  <div class="contact-grid">
+    <div>
+      <h3>Get in Touch</h3>
+      <p>Reach out to the relevant department directly — our staff will assist with admissions, hospital services and administrative queries.</p>
+    </div>
+    <div class="contact-list">
+      <div class="contact-item">
+        <h6>MBBS Admission</h6>
+        <div class="num">+91 8858 554 242</div>
+      </div>
+      <div class="contact-item">
+        <h6>Paramedical Admission</h6>
+        <div class="num">+91 7275 480 834</div>
+      </div>
+      <div class="contact-item">
+        <h6>Hospital</h6>
+        <div class="num">+91 9129 665 109</div>
+      </div>
+      <div class="contact-item">
+        <h6>Administration</h6>
+        <div class="num">+91 9125 397 323</div>
+      </div>
+      <div class="contact-item">
+        <h6>Purchase</h6>
+        <div class="num">+91 9889 535 999</div>
+      </div>
+      <div class="contact-item">
+        <h6>Email</h6>
+        <div class="num" style="font-size: 14px;">principalasmcjaunpur@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>UNS ASMC JAUNPUR</h4>
+      <p>Uma Nath Singh Autonomous State Medical College, Siddiqpur, Shahganj Road, Jaunpur, Uttar Pradesh — 222001.</p>
+      <p>Affiliated to Atal Bihari Vajpayee Medical University, Uttar Pradesh.</p>
+      <div class="social" style="margin-top: 18px;">
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#0A2540"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Institution</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Principal's Message</a></li>
+        <li><a href="#">Committees</a></li>
+        <li><a href="#">NMC Disclosures</a></li>
+        <li><a href="#">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Academics</h5>
+      <ul>
+        <li><a href="#">MBBS</a></li>
+        <li><a href="#">PG Courses</a></li>
+        <li><a href="#">Para-Medical</a></li>
+        <li><a href="#">Curriculum &amp; MARB</a></li>
+        <li><a href="#">Digital Library</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#hospital">Hospital Services</a></li>
+        <li><a href="#notices">Notices &amp; Circulars</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="#">Research &amp; Projects</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2026 Uma Nath Singh Autonomous State Medical College, Jaunpur. All rights reserved.</div>
+    <div style="display: flex; gap: 20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
